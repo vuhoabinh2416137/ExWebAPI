@@ -1,0 +1,14 @@
+node_modules/
+backend/node_modules/
+.env
+backend/.env
+.vercel
+backend/.vercel
+frontend/.vercel
+.DS_Store
+*.log
+*.docx
+*.pdf
+report_assets/
+*.tmp
+
