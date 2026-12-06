@@ -313,13 +313,20 @@
   <script type="text/babel">
     const { useState, useEffect, useCallback, useRef } = React;
 
-    const API_BASE = "http://localhost:3001/api/v1";
+    const isLocalHost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1" ||
+      window.location.protocol === "file:";
+
+    const API_BASE = isLocalHost
+      ? "http://localhost:3001/api/v1"
+      : "https://exwebapi-backend.onrender.com/api/v1";
 
     const TOKEN_KEY = "rbac_token";
     const getToken = () => sessionStorage.getItem(TOKEN_KEY);
     const setToken = (t) => (t ? sessionStorage.setItem(TOKEN_KEY, t) : sessionStorage.removeItem(TOKEN_KEY));
 
-    const api = axios.create({ baseURL: API_BASE, timeout: 10000 });
+    const api = axios.create({ baseURL: API_BASE, timeout: 60000 });
 
     // Request interceptor: attach Bearer token to every request
     api.interceptors.request.use((config) => {
